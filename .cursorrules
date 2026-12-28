@@ -1,0 +1,26 @@
+# TLS Lifetime Readiness Planner
+
+## Scratchpad
+
+Task: Build a static, browser-only TLS Lifetime Readiness Planner.
+
+- [x] Verify CA/Browser Forum schedule from primary sources (TLS BR 2.3.2, 3-Dec-2026, §6.3.2; Ballot SC-081v3)
+- [x] Scaffold Vite static app locally (Origin refused new repo)
+- [x] Inventory, readiness, export, worked example, footer
+- [x] Production build + browser verification
+- [x] Commit locally and package `/cursor/stores/self/artifacts/tls-47-readiness.tar.gz`
+
+Verified schedule (do not invent dates):
+- Issued before 2026-03-15: max 398 days
+- Issued on/after 2026-03-15 and before 2027-03-15: max 200 days
+- Issued on/after 2027-03-15 and before 2029-03-15: max 100 days
+- Issued on/after 2029-03-15: max 47 days
+- Ballot SC-081v3 adopted 2025-04-11, BR effective 2025-05-16
+- Source: https://cabforum.org/working-groups/server/baseline-requirements/requirements/
+
+## Lessons
+
+- Origin cannot create a new repo for this account; keep work local and package artifacts.
+- Cite CA/Browser Forum TLS Baseline Requirements for lifetime dates; never hard-code unverified dates.
+- Never name any employer in the UI or docs.
+- Clipboard copy needs a textarea fallback when `navigator.clipboard.writeText` is denied.
