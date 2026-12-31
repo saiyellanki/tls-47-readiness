@@ -1,3 +1,10 @@
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
 import {
   METHODS,
   buildReadiness,
@@ -17,6 +24,7 @@ import {
   issuanceWindowLabel,
   todayIso,
 } from "./schedule.js";
+import { applyTheme, readTheme, toggleTheme } from "./theme.js";
 
 const VIEWS = [
   { id: "overview", label: "Overview" },
@@ -29,6 +37,7 @@ const app = document.querySelector("#app");
 let state = loadState();
 let currentView = viewFromHash();
 let statusMessage = "";
+let theme = applyTheme(readTheme());
 
 function viewFromHash() {
   const hash = location.hash.replace("#", "");
@@ -95,10 +104,22 @@ function header() {
             text: "See how renewal volume and lead time change as the maximum lifetime of publicly trusted TLS certificates steps down from 398 days toward 47 days.",
           }),
         ]),
-        el("p", {
-          className: "privacy-pill",
-          text: "Stays in this browser. Nothing is uploaded.",
-        }),
+        el("div", { className: "header-tools" }, [
+          el("p", {
+            className: "privacy-pill",
+            text: "Stays in this browser. Nothing is uploaded.",
+          }),
+          el("button", {
+            className: "theme-toggle",
+            type: "button",
+            "aria-pressed": theme === "dark" ? "true" : "false",
+            text: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+            onClick: () => {
+              theme = toggleTheme();
+              render();
+            },
+          }),
+        ]),
       ]),
       el(
         "nav",
@@ -198,7 +219,7 @@ function overviewView(readiness) {
         { className: "timeline" },
         LIFETIME_STEPS.map((step) =>
           el("div", { className: "timeline-item" }, [
-            el("span", { className: "days-badge", text: `${step.maxDays} days` }),
+            el("span", { className: "days-badge mono", text: `${step.maxDays} days` }),
             el("div", {}, [
               el("strong", { text: issuanceWindowLabel(step) }),
               el("p", {
@@ -240,7 +261,7 @@ function stepCards(readiness) {
         },
         [
           el("p", { className: "eyebrow", text: row.step.label }),
-          el("h3", { text: `${row.step.maxDays}-day maximum` }),
+          el("h3", { className: "mono", text: `${row.step.maxDays}-day maximum` }),
           el("p", { className: "muted", text: issuanceWindowLabel(row.step) }),
           el("p", {}, [
             el("strong", { text: `${formatNumber(row.annual)} ` }),
