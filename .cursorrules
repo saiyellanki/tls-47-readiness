@@ -2,13 +2,14 @@
 
 ## Scratchpad
 
-Task: Build a static, browser-only TLS Lifetime Readiness Planner.
+Task: Redesign the companion planner with Sai Yellanki's executive cybersecurity visual identity.
 
-- [x] Verify CA/Browser Forum schedule from primary sources (TLS BR 2.3.2, 3-Dec-2026, §6.3.2; Ballot SC-081v3)
-- [x] Scaffold Vite static app locally (Origin refused new repo)
-- [x] Inventory, readiness, export, worked example, footer
-- [x] Production build + browser verification
-- [x] Commit locally and package `/cursor/stores/self/artifacts/tls-47-readiness.tar.gz`
+- [x] Apply light-mode default theme and optional dark-mode toggle
+- [x] Keep inventory, readiness, export, worked example, footer, and verified schedule intact
+- [x] `npm test` and `npm run build` passing, zero console errors
+- [x] Capture desktop and mobile screenshots
+- [x] Commit locally and update `/cursor/stores/self/artifacts/tls-47-readiness.tar.gz`
+- [x] Do not retry Origin repo creation
 
 Verified schedule (do not invent dates):
 - Issued before 2026-03-15: max 398 days
@@ -24,3 +25,4 @@ Verified schedule (do not invent dates):
 - Cite CA/Browser Forum TLS Baseline Requirements for lifetime dates; never hard-code unverified dates.
 - Never name any employer in the UI or docs.
 - Clipboard copy needs a textarea fallback when `navigator.clipboard.writeText` is denied.
+- Self-host Inter and JetBrains Mono so the production build does not depend on a font CDN.
